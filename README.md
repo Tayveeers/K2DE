@@ -19,7 +19,7 @@ dependencies {
 ```
 
 ### Option 2: Manual `.jar` (IntelliJ IDEA / Any Build System)
-1. Download `K2DE_v1.2.jar` from the [Releases](https://github.com) page.
+1. Download `K2DE_v1.2.jar` from the [Releases](https://github.com/Tayveeers/K2DE/releases) page.
 2. Add it to your project libraries (`File -> Project Structure -> Libraries -> + -> Java`).
 3. Import the library in your Kotlin file: `import org.K2DE.*`
 
