@@ -75,9 +75,7 @@ Control positions, sizes, and object lifecycle for any component (`JComponent`):
 * `component.resize(w, h)` — changes the component's width and height on the fly.
 * `component.delete()` — removes the component from the window and updates the screen.
 * `component.deleteIfOut()` — automatically deletes the component if it goes outside the window bounds.
-
-> **Note:** We also have a basic collision check function (`component.touches(other)`), though it is still raw/experimental and will be improved in future updates.
-
+* `component.touches(other)` — checks rectangular bounding-box collision between two components (returns `true` if their bounds overlap).
 ---
 
 ## 📄 License
