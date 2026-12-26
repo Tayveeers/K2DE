@@ -1,4 +1,4 @@
-# K2DE (Kotlin 2D Engine) v1.0
+# K2DE (Kotlin 2D Engine) v1.1
 
 A lightweight, fast, and minimalist 2D engine and UI framework for Kotlin, built as a clean wrapper (facade) over standard Java libraries (`java.awt` and `javax.swing`).
 
@@ -8,7 +8,7 @@ It lets you create windows, apply themes, add buttons, images, timers, and globa
 
 ## ⚠️ Requirements
 * **JDK with Desktop Graphics Support (`java.desktop`):** Your JDK distribution must include the standard **`java.awt`** and **`javax.swing`** packages (any standard Desktop JDK such as Oracle JDK, OpenJDK, Liberica Full JDK, or Amazon Corretto works out of the box).
-* **Architecture:** `K2DE` is a lightweight wrapper (aliases and extension functions) built on top of `javax.swing` and `java.awt`. All elements return native Swing objects (`JFrame`, `JButton`, `JTextField`, `JLabel`), allowing you to freely mix engine shortcuts with standard Java Swing methods.
+* **Architecture:** `K2DE` is a lightweight wrapper (aliases and extension functions) built on top of `javax.swing` and `java.awt`. All elements return native Swing objects (`JFrame`, `JButton`, `JTextArea`, `JLabel`), allowing you to freely mix engine shortcuts with standard Java Swing methods.
 
 ---
 
@@ -31,10 +31,10 @@ fun main() {
 
 ---
 
-## 📦 Installation (`K2DE_1.0.jar`)
-1. Download **`K2DE_1.0.jar`** from the [Releases](../../releases) section.
+## 📦 Installation (`K2DE_1.1.jar`)
+1. Download **`K2DE_1.1.jar`** from the [Releases](../../releases) section.
 2. Place the file into your project folder (e.g., `libs/`).
-3. In **IntelliJ IDEA**, right-click `K2DE_1.0.jar` -> **Add as Library...** -> **OK**.
+3. In **IntelliJ IDEA**, right-click `K2DE_1.1.jar` -> **Add as Library...** -> **OK**.
 4. Import the library at the top of your Kotlin file:
    ```kotlin
    import org.K2DE.*
@@ -42,7 +42,7 @@ fun main() {
 
 ---
 
-## 🛠 API Documentation (v1.0)
+## 🛠 API Documentation (v1.1)
 
 ### 1. Window Management
 * `createWindow(w, h, name)` — creates a centered window of size `w × h` with absolute positioning (`layout = null`) and exit-on-close behavior.
@@ -64,8 +64,19 @@ Apply built-in themes to any button or text field using dot notation:
 
 ### 4. Events, Timers & Keyboard
 * `button.onClick { ... }` — concise click listener for buttons.
+* `image.onClick { ... }` — concise click listener for images (`JLabel`).
 * `timer(delayMs, repeat = false) { ... }` — Swing timer in milliseconds (runs once by default; pass `true` to loop).
 * `window.keyAction { key -> ... }` — smart global keyboard listener (returns uppercase key names such as `"W"`, `"R"`, `"SPACE"`). Automatically pauses when typing inside an editable `textField` and restores focus when clicking on empty window space.
+
+### 5. Delete, Move & Resize
+Control positions, sizes, and object lifecycle for any component (`JComponent`):
+* `component.pos(x, y)` — moves the component to exact `(x, y)` coordinates.
+* `component.moveBy(dx, dy)` — shifts the component relatively by `(dx, dy)` pixels from its current position.
+* `component.resize(w, h)` — changes the component's width and height on the fly.
+* `component.delete()` — removes the component from the window and updates the screen.
+* `component.deleteIfOut()` — automatically deletes the component if it goes outside the window bounds.
+
+> **Note:** We also have a basic collision check function (`component.touches(other)`), though it is still raw/experimental and will be improved in future updates.
 
 ---
 
