@@ -1,51 +1,62 @@
-# K2DE (Kotlin 2D Engine) v1.1
+# K2DE (Kotlin 2D Engine)
 
-A lightweight, fast, and minimalist 2D engine and UI framework for Kotlin, built as a clean wrapper (facade) over standard Java libraries (`java.awt` and `javax.swing`).
+A lightweight, minimalist 2D engine and UI wrapper for Kotlin built on top of standard Java Swing (`javax.swing`) and AWT (`java.awt`). Create windows, interfaces, and simple 2D games in just a few lines of code without boilerplate.
 
-It lets you create windows, apply themes, add buttons, images, timers, and global keyboard controls in just **10 lines of clean code**—without verbose Swing boilerplate and without losing access to native Swing methods.
+## 📦 Installation
+
+### Option 1: Gradle (via JitPack)
+Add JitPack to your `repositories` and K2DE to your `dependencies` in `build.gradle.kts`:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://jitpack.io")
+}
+
+dependencies {
+    implementation("com.github.Tayveeers:K2DE:v1.2")
+}
+```
+
+### Option 2: Manual `.jar` (IntelliJ IDEA / Any Build System)
+1. Download `K2DE_v1.2.jar` from the [Releases](https://github.com) page.
+2. Add it to your project libraries (`File -> Project Structure -> Libraries -> + -> Java`).
+3. Import the library in your Kotlin file: `import org.K2DE.*`
+
+> **Requirements:** Any standard desktop JDK with `java.desktop` support (Oracle JDK, OpenJDK, Liberica Full JDK, Amazon Corretto, etc.).
 
 ---
 
-## ⚠️ Requirements
-* **JDK with Desktop Graphics Support (`java.desktop`):** Your JDK distribution must include the standard **`java.awt`** and **`javax.swing`** packages (any standard Desktop JDK such as Oracle JDK, OpenJDK, Liberica Full JDK, or Amazon Corretto works out of the box).
-* **Architecture:** `K2DE` is a lightweight wrapper (aliases and extension functions) built on top of `javax.swing` and `java.awt`. All elements return native Swing objects (`JFrame`, `JButton`, `JTextArea`, `JLabel`), allowing you to freely mix engine shortcuts with standard Java Swing methods.
-
----
-
-## 🚀 Quick Start (10 Lines of Code)
+## 🚀 Quick Example
 
 ```kotlin
 import org.K2DE.*
 
 fun main() {
-    val window = createWindow(800, 600, "It's working!")
+    val window = createWindow(800, 600, "K2DE Demo")
     window.black()
 
-    val text = textField(30, 30, 200, 30, "K2DE works!")
-    text.console()
+    val label = textLabel(30, 30, 250, 30, "K2DE v1.2 works!")
+    label.console()
+    window.add(label)
 
-    window.add(text)
+    val btn = button(30, 80, 150, 40, "Click me")
+    btn.system()
+    btn.onClick {
+        alert("Hello from K2DE!")
+    }
+    window.add(btn)
+
     debug(window)
 }
 ```
 
 ---
 
-## 📦 Installation (`K2DE_1.1.jar`)
-1. Download **`K2DE_1.1.jar`** from the [Releases](../../releases) section.
-2. Place the file into your project folder (e.g., `libs/`).
-3. In **IntelliJ IDEA**, right-click `K2DE_1.1.jar` -> **Add as Library...** -> **OK**.
-4. Import the library at the top of your Kotlin file:
-   ```kotlin
-   import org.K2DE.*
-   ```
-
----
-
-## 🛠 API Documentation (v1.1)
+## 📖 Documentation
 
 ### 1. Window Management
-* `createWindow(w, h, name)` — creates a centered window of size `w × h` with absolute positioning (`layout = null`) and exit-on-close behavior.
+* `createWindow(w, h, name)` — creates a centered window of size `w x h` with absolute positioning (`layout = null`) and exit-on-close behavior.
 * `window.black()` / `window.white()` — quickly sets the window background color to black or white.
 * `debug(window)` — forces the window to revalidate and repaint (recommended to call at the end of UI setup).
 * `window.close()` — closes the window and frees resources.
@@ -55,12 +66,16 @@ All elements follow a unified `(x, y, w, h, ...)` signature:
 * `textField(x, y, w, h, text)` — editable text input field.
 * `textLabel(x, y, w, h, text)` — read-only text field.
 * `button(x, y, w, h, text)` — clickable button.
-* `image(x, y, w, h, path)` — loads an image (`.png`, `.jpg`, `.gif`) and automatically scales it to `w × h`.
+* `image(x, y, w, h, path)` — loads an image (`.png`, `.jpg`, `.gif`) and automatically scales it to `w x h`.
+* `image.changeImage(path)` — replaces the sprite/image on an existing `JLabel` on the fly without recreating the object.
 
-### 3. Quick Styles
-Apply built-in themes to any button or text field using dot notation:
+### 3. Quick Styles & Visibility
+Apply built-in themes, custom hex colors, or toggle visibility using dot notation:
 * `element.console()` — retro terminal theme (black background, green text, `MONOSPACED` font).
 * `element.system()` — dark system theme (black background, white text, `DIALOG` font with symbol support).
+* `component.bg(hex)` — sets the background color using a hex string (e.g., `"#FF5500"`).
+* `component.fg(hex)` — sets the text/foreground color using a hex string (e.g., `"#FFFFFF"`).
+* `component.invisible()` / `component.visible()` — hides or shows any component on the screen.
 
 ### 4. Events, Timers & Keyboard
 * `button.onClick { ... }` — concise click listener for buttons.
@@ -76,6 +91,13 @@ Control positions, sizes, and object lifecycle for any component (`JComponent`):
 * `component.delete()` — removes the component from the window and updates the screen.
 * `component.deleteIfOut()` — automatically deletes the component if it goes outside the window bounds.
 * `component.touches(other)` — checks rectangular bounding-box collision between two components (returns `true` if their bounds overlap).
+
+### 6. Sound, Dialogs & Utilities
+* `playSound(path)` — plays a `.wav` audio file in one line and automatically closes the audio stream when finished (returns `Clip?`).
+* `alert(message, title = "Info")` — shows a simple popup message dialog.
+* `ask(question, title = "Input")` — shows a popup text input dialog and returns the entered `String?`.
+* `random(min, max)` — returns a random integer between `min` and `max` (inclusive).
+
 ---
 
 ## 📄 License
