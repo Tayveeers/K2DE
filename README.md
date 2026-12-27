@@ -14,12 +14,12 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.Tayveeers:K2DE:v1.2")
+    implementation("com.github.Tayveeers:K2DE:v1.2.1")
 }
 ```
 
 ### Option 2: Manual `.jar` (IntelliJ IDEA / Any Build System)
-1. Download `K2DE_v1.2.jar` from the [Releases](https://github.com/Tayveeers/K2DE/releases) page.
+1. Download `K2DE_v1.2.1.jar` from the [Releases](https://github.com/Tayveeers/K2DE/releases) page.
 2. Add it to your project libraries (`File -> Project Structure -> Libraries -> + -> Java`).
 3. Import the library in your Kotlin file: `import org.K2DE.*`
 
@@ -27,26 +27,19 @@ dependencies {
 
 ---
 
-## 🚀 Quick Example
+## Quick Start (10 Lines Of Code)
 
 ```kotlin
 import org.K2DE.*
 
 fun main() {
-    val window = createWindow(800, 600, "K2DE Demo")
+    val window = createWindow(800, 600, "It's working!")
     window.black()
 
-    val label = textLabel(30, 30, 250, 30, "K2DE v1.2 works!")
-    label.console()
-    window.add(label)
+    val text = textField(30, 30, 200, 30, "K2DE works!")
+    text.console()
 
-    val btn = button(30, 80, 150, 40, "Click me")
-    btn.system()
-    btn.onClick {
-        alert("Hello from K2DE!")
-    }
-    window.add(btn)
-
+    window.add(text)
     debug(window)
 }
 ```
@@ -58,7 +51,7 @@ fun main() {
 ### 1. Window Management
 * `createWindow(w, h, name)` — creates a centered window of size `w x h` with absolute positioning (`layout = null`) and exit-on-close behavior.
 * `window.black()` / `window.white()` — quickly sets the window background color to black or white.
-* `debug(window)` — forces the window to revalidate and repaint (recommended to call at the end of UI setup).
+* `debug(container)` — forces the window or container to revalidate and repaint (recommended to call at the end of UI setup).
 * `window.close()` — closes the window and frees resources.
 
 ### 2. Widgets & Graphics
@@ -77,23 +70,22 @@ Apply built-in themes, custom hex colors, or toggle visibility using dot notatio
 * `component.fg(hex)` — sets the text/foreground color using a hex string (e.g., `"#FFFFFF"`).
 * `component.invisible()` / `component.visible()` — hides or shows any component on the screen.
 
-### 4. Events, Timers & Keyboard
+### 4. Events & Timers
 * `button.onClick { ... }` — concise click listener for buttons.
 * `image.onClick { ... }` — concise click listener for images (`JLabel`).
 * `timer(delayMs, repeat = false) { ... }` — Swing timer in milliseconds (runs once by default; pass `true` to loop).
-* `window.keyAction { key -> ... }` — smart global keyboard listener (returns uppercase key names such as `"W"`, `"R"`, `"SPACE"`). Automatically pauses when typing inside an editable `textField` and restores focus when clicking on empty window space.
 
 ### 5. Delete, Move & Resize
 Control positions, sizes, and object lifecycle for any component (`JComponent`):
 * `component.pos(x, y)` — moves the component to exact `(x, y)` coordinates.
 * `component.moveBy(dx, dy)` — shifts the component relatively by `(dx, dy)` pixels from its current position.
-* `component.resize(w, h)` — changes the component's width and height on the fly.
+* `component.resizeTo(w, h)` — changes the component's width and height on the fly.
 * `component.delete()` — removes the component from the window and updates the screen.
 * `component.deleteIfOut()` — automatically deletes the component if it goes outside the window bounds.
 * `component.touches(other)` — checks rectangular bounding-box collision between two components (returns `true` if their bounds overlap).
 
 ### 6. Sound, Dialogs & Utilities
-* `playSound(path)` — plays a `.wav` audio file in one line and automatically closes the audio stream when finished (returns `Clip?`).
+* `playSound(path)` — decodes and plays an audio file (e.g. `.wav`) in one line and automatically closes the audio stream when finished (returns `Clip?`).
 * `alert(message, title = "Info")` — shows a simple popup message dialog.
 * `ask(question, title = "Input")` — shows a popup text input dialog and returns the entered `String?`.
 * `random(min, max)` — returns a random integer between `min` and `max` (inclusive).
