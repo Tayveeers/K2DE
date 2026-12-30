@@ -14,12 +14,12 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.Tayveeers:K2DE:v1.2.1")
+    implementation("com.github.tresonco:K2DE:v1.2.1")
 }
 ```
 
 ### Option 2: Manual `.jar` (IntelliJ IDEA / Any Build System)
-1. Download `K2DE_v1.2.1.jar` from the [Releases](https://github.com/Tayveeers/K2DE/releases) page.
+1. Download `K2DE_v1.2.1.jar` from the [Releases](https://github.com/tresonco/K2DE/releases) page.
 2. Add it to your project libraries (`File -> Project Structure -> Libraries -> + -> Java`).
 3. Import the library in your Kotlin file: `import org.K2DE.*`
 
